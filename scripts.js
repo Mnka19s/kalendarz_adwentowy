@@ -29,7 +29,6 @@ const surprises = {
 
 // Elementy strony
 const calendar = document.querySelector("#calendar");
-const information = document.querySelector("#information");
 const currentDate = document.querySelector("#current-date");
 
 const modal = document.querySelector("#modal");
@@ -59,9 +58,6 @@ if (month === 12) {
         availableDay = 24;
     }
 }
-
-// Informacja przed grudniem i po grudniu
-information.classList.toggle("hidden", month === 12);
 
 // Historia otwartych okienek
 let savedDays = [];
