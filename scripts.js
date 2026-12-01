@@ -20,13 +20,13 @@ const surprises = {
     14: "Zapisz jedno zawodowe osiągnięcie z mijającego roku 🏆",
     15: "Naucz się jednego nowego skrótu lub triku w Excelu, SQL albo Pythonie 💻",
     16: "Zarezerwuj 30 minut na rozwój bez spotkań i wiadomości 📚",
-    17: "Usuń lub zarchiwizuj pięć niepotrzebnych wiadomości albo plików 🧹",
+    17: "Usuń lub zarchiwizuj 10 niepotrzebnych wiadomości albo plików 🧹",
     18: "Zapisz trzy rzeczy, za które jesteś dziś wdzięczna/y ✨",
-    19: "Przejdź się i zobacz świąteczne iluminacje bez sprawdzania poczty 🎄",
+    19: "Przeczytaj kilka rozdziałów książki 📚",
     20: "Zastanów się, które zadanie możesz delegować lub omówić z zespołem 👥",
     21: "Zapisz jedną kompetencję, którą chcesz rozwinąć w przyszłym roku 🌱",
-    22: "Zrób wieczór bez telefonu 📵",
-    23: "Zapisz swoje trzy największe sukcesy zawodowe z mijającego roku 🌟",
+    22: "Zrób sobie cozy wieczór bez telefonu 📵",
+    23: "Gdyby Twój dzień pracy był tytułem filmu, jak by się nazywał? 🎬",
     24: "Wesołych Świąt! Odpocznij i ciesz się tym dniem 🎅"
 };
 
