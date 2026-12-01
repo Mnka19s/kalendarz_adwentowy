@@ -6,10 +6,7 @@
 
     <title>Kalendarz adwentowy</title>
 
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='style.css') }}"
-    >
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -19,43 +16,26 @@
             <h1>Kalendarz adwentowy</h1>
             <p class="subtitle">
                 Otwieraj jedno okienko każdego dnia.
-                Dzisiejsza data: {{ dzisiejsza_data }}
+                Dzisiejsza data:
+                <span id="current-date"></span>
             </p>
         </header>
 
-        {% if dostepny_dzien == 0 %}
-            <div class="information">
-                Okienka będą dostępne od 1 grudnia.
-            </div>
-        {% endif %}
+        <div class="information hidden" id="information">
+            Okienka będą dostępne od 1 grudnia.
+        </div>
 
-        <section class="calendar" aria-label="Kalendarz adwentowy">
-            {% for dzien, niespodzianka in niespodzianki.items() %}
-
-                <button
-                    class="calendar-door
-                           {% if dzien > dostepny_dzien %}locked{% endif %}"
-                    type="button"
-                    data-day="{{ dzien }}"
-                    data-message="{{ niespodzianka }}"
-                    data-available="{{ 'true' if dzien <= dostepny_dzien else 'false' }}"
-                    aria-label="Otwórz dzień {{ dzien }}"
-                >
-                    <span class="door-number">{{ dzien }}</span>
-                    <span class="door-icon">
-                        {% if dzien <= dostepny_dzien %}
-                            🎁
-                        {% else %}
-                            🔒
-                        {% endif %}
-                    </span>
-                </button>
-
-            {% endfor %}
+        <section
+            class="calendar"
+            id="calendar"
+            aria-label="Kalendarz adwentowy"
+        >
         </section>
     </main>
 
-    <div class="modal hidden" id="modal" role="dialog" aria-modal="true">
+    <div class="modal hidden" id="modal"
+         role="dialog" aria-modal="true">
+
         <div class="modal-overlay" id="modal-overlay"></div>
 
         <div class="modal-content">
@@ -80,6 +60,6 @@
         </div>
     </div>
 
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="script.js"></script>
 </body>
 </html>
