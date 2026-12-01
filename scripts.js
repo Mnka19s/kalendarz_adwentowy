@@ -1,5 +1,8 @@
 
-// 24 niespodzianki kalendarza
+// ========================================
+// 24 NIESPODZIANKI KALENDARZA
+// ========================================
+
 const surprises = {
     1: "Zapisz trzy najważniejsze cele zawodowe na ten miesiąc 🎯",
     2: "Zrób 10-minutową przerwę bez telefonu i komputera ☕",
@@ -27,7 +30,11 @@ const surprises = {
     24: "Wesołych Świąt! Odpocznij i ciesz się tym dniem 🎅"
 };
 
-// Elementy strony
+
+// ========================================
+// ELEMENTY STRONY
+// ========================================
+
 const calendar = document.querySelector("#calendar");
 const currentDate = document.querySelector("#current-date");
 
@@ -39,7 +46,26 @@ const closeButton = document.querySelector("#modal-close");
 const modalButton = document.querySelector("#modal-button");
 const modalOverlay = document.querySelector("#modal-overlay");
 
-// Aktualna data lokalna użytkownika
+
+// Sprawdzenie elementów HTML
+if (
+    !calendar ||
+    !currentDate ||
+    !modal ||
+    !modalDay ||
+    !modalMessage ||
+    !closeButton ||
+    !modalButton ||
+    !modalOverlay
+) {
+    throw new Error("Nie znaleziono wymaganego elementu HTML.");
+}
+
+
+// ========================================
+// AKTUALNA DATA
+// ========================================
+
 const today = new Date();
 
 const day = today.getDate();
@@ -47,7 +73,11 @@ const month = today.getMonth() + 1;
 
 currentDate.textContent = today.toLocaleDateString("pl-PL");
 
-// Dostępność okienek
+
+// ========================================
+// DOSTĘPNOŚĆ OKIENEK
+// ========================================
+
 let availableDay = 0;
 
 if (month === 12) {
@@ -59,7 +89,11 @@ if (month === 12) {
     }
 }
 
-// Historia otwartych okienek
+
+// ========================================
+// HISTORIA OTWARTYCH OKIENEK
+// ========================================
+
 let savedDays = [];
 
 try {
@@ -70,26 +104,40 @@ try {
     if (!Array.isArray(savedDays)) {
         savedDays = [];
     }
+
 } catch (error) {
     savedDays = [];
 }
 
 const openedDays = new Set(savedDays.map(String));
 
-// Zapisywanie historii
+
+// ========================================
+// ZAPISYWANIE HISTORII
+// ========================================
+
 function saveOpenedDays() {
     try {
         localStorage.setItem(
             "otwarteOkienkaAdwentowe",
             JSON.stringify([...openedDays])
         );
+
     } catch (error) {
-        console.warn("Nie udało się zapisać historii okienek.", error);
+        console.warn(
+            "Nie udało się zapisać historii okienek.",
+            error
+        );
     }
 }
 
-// Oznaczanie otwartego okienka
+
+// ========================================
+// OZNACZANIE OTWARTEGO OKIENKA
+// ========================================
+
 function markAsOpened(door) {
+
     door.classList.add("opened");
 
     const icon = door.querySelector(".door-icon");
@@ -104,8 +152,13 @@ function markAsOpened(door) {
     );
 }
 
-// Generowanie 24 okienek
+
+// ========================================
+// GENEROWANIE 24 OKIENEK
+// ========================================
+
 for (let i = 1; i <= 24; i++) {
+
     const door = document.createElement("button");
 
     door.className = "calendar-door";
@@ -120,62 +173,96 @@ for (let i = 1; i <= 24; i++) {
 
     door.dataset.available = String(isAvailable);
 
-    door.setAttribute("aria-label", `Otwórz dzień ${i}`);
+    door.setAttribute(
+        "aria-label",
+        `Otwórz dzień ${i}`
+    );
 
     door.innerHTML = `
         <span class="door-number">${i}</span>
-        <span class="door-icon">${isAvailable ? "🎁" : "🔒"}</span>
+        <span class="door-icon">
+            ${isAvailable ? "🎁" : "🔒"}
+        </span>
     `;
 
+    // Przywrócenie wcześniej otwartych okienek
     if (openedDays.has(String(i))) {
         markAsOpened(door);
     }
 
+    // Obsługa kliknięcia
     door.addEventListener("click", () => {
+
         if (door.dataset.available !== "true") {
+
             alert(
                 "To okienko nie jest jeszcze dostępne. Wróć w odpowiednim dniu! 🎄"
             );
+
             return;
         }
 
         openedDays.add(String(i));
+
         saveOpenedDays();
+
         markAsOpened(door);
 
         openModal(i, surprises[i]);
+
     });
 
     calendar.appendChild(door);
 }
 
-// Otwieranie niespodzianki
+
+// ========================================
+// OTWIERANIE NIESPODZIANKI
+// ========================================
+
 function openModal(day, message) {
+
     modalDay.textContent = `Dzień ${day}`;
+
     modalMessage.textContent = message;
 
     modal.classList.remove("hidden");
+
     document.body.style.overflow = "hidden";
 
     closeButton.focus();
 }
 
-// Zamykanie niespodzianki
+
+// ========================================
+// ZAMYKANIE NIESPODZIANKI
+// ========================================
+
 function closeModal() {
+
     modal.classList.add("hidden");
+
     document.body.style.overflow = "";
+
 }
 
+
+// Przyciski zamykania
 closeButton.addEventListener("click", closeModal);
+
 modalButton.addEventListener("click", closeModal);
+
 modalOverlay.addEventListener("click", closeModal);
+
 
 // Zamykanie klawiszem Escape
 document.addEventListener("keydown", (event) => {
+
     if (
         event.key === "Escape" &&
         !modal.classList.contains("hidden")
     ) {
         closeModal();
     }
+
 });
